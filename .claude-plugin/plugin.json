@@ -8,6 +8,10 @@
     "url": "https://www.incrementors.com"
   },
   "homepage": "https://www.incrementors.com",
+  "repository": "https://github.com/Incrementors/incrementors-ai-visibility",
+  "documentationUrl": "https://github.com/Incrementors/incrementors-ai-visibility#readme",
+  "supportUrl": "https://github.com/Incrementors/incrementors-ai-visibility/issues",
+  "privacyPolicyUrl": "https://www.incrementors.com/privacy-policy/",
   "license": "MIT",
   "keywords": [
     "ai-search",
