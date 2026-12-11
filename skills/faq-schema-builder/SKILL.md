@@ -85,25 +85,22 @@ Full rules in `references/writing-rules.md`. The essentials:
 
 ## Step 4: Deliverables
 
-Write all content into one content file in the format of `scripts/faq-content.example.json`:
-`q` is the question, `a` the answer **without** a call to action, and `cta` (optional) the call to
-action appended to the visible answer only. Keeping one source avoids the document and schema drifting
-apart.
+Keep all content in one content file in the format of `references/faq-content.example.json`: `q` is
+the question, `a` the answer **without** a call to action, and `cta` (optional) the call to action
+appended to the visible answer only. Build every deliverable from this one file, so the document and
+schema never drift apart.
 
-Then, if Node.js is available, run in a working folder (not inside the plugin folder):
+1. **FAQPage JSON-LD** (`faq-schema.json`): one `Question` per item, with `name` = the question and
+   `acceptedAnswer.text` = `a` only (no call to action, no links, no phone numbers), otherwise word for
+   word. Confirm it is valid JSON.
+2. **Markdown copy** (`faq-answers.md`): the title, each category as `##`, each question as `###`,
+   each visible answer (`a`, then a space, then `cta` if present), then "Internal links to use when
+   publishing" and "Sources checked" lists.
+3. **Word document** (`faq-answers.docx`), if the session can create Word files: the same structure as
+   the Markdown copy, with clear headings. Otherwise give the Markdown copy.
 
-```
-node <this skill's base directory>/scripts/build_faq.js faq-content.json <output-folder>
-```
-
-(The skill's base directory is shown when the skill loads.) It writes `faq-schema.json` (FAQPage
-JSON-LD; schema text = the visible answer minus the call to action, otherwise word for word),
-`faq-answers.md`, and `faq-answers.docx` if the `docx` package (version 9) is available. It also prints
-warnings to review for answer length, first-sentence length and dashes; abbreviations such as "U.S."
-can throw off its sentence count. Ask the user before installing packages. If they agree, run
-`npm install docx@9` in the same working folder you run the script from; the script looks for the
-package there. If Node.js or the package is not available, produce the same three outputs by hand from
-the content file, or use the session's own document tool.
+Before delivering, check every answer against the length rules (2-5 sentences, about 50-120 words, a
+first sentence of 25 words or fewer) and for em or en dashes, and fix any that fail.
 
 Give the user the files, with a one-line note: place the JSON-LD in a
 `<script type="application/ld+json">` tag on the same page as the visible FAQs.
@@ -111,10 +108,10 @@ Give the user the files, with a one-line note: place the JSON-LD in a
 ## Step 5: Reviewer edits
 
 When feedback comes back:
-1. Edit the content file, then rebuild, so the document and schema stay in sync.
-2. On request, produce a **changes highlighted** copy: wrap new or changed text in `[[double
-   brackets]]`; the script highlights it yellow in the .docx and removes the brackets elsewhere. A
-   change log table (reviewer point, before, after) is also an option.
+1. Edit the content file, then rebuild all deliverables from it, so the document and schema stay in
+   sync.
+2. On request, produce a **changes highlighted** copy (new or changed text highlighted in the Word
+   document, or in bold in Markdown) and/or a change log table: reviewer point, before, after.
 
 ## Quality checklist
 

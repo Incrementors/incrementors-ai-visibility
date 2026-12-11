@@ -5,8 +5,7 @@ Google AI Overviews. This plugin packages the process an SEO agency uses to find
 recommend competitors, what to publish so AI picks the business instead, where AI gets its sources,
 and how to write answers AI engines can quote.
 
-It is made of four skills. There is no server and no account to create. The only optional install is
-one Node.js package the FAQ skill can use to build Word files, and it asks first.
+It is made of four skills. There is no server, nothing to install, and no account to create.
 
 ## Skills
 
@@ -60,8 +59,6 @@ Transparency matters, so here is everything the skills do:
   labelled as sponsored by the publisher.
 - **Stores only what you ask for.** Reports, trackers and FAQ files are created where you choose (your
   session, a file or a sheet you name), plus follow-up reminders only if you ask for them. The plugin has no server and keeps no data of its own.
-- **May ask to install one package.** `faq-schema-builder` can build a Word file with the `docx`
-  package (version 9) for Node.js. It asks first, and works without it.
 
 ## Works best with (optional)
 
