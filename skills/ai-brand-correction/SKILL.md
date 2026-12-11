@@ -41,7 +41,12 @@ sign in, sign up, create accounts, or bypass or ask the user to solve a CAPTCHA.
 login or blocks access, note "not checked: [reason]" and move on.
 
 **Page budget:** read up to 8 pages of the business's site and up to 4 pages per competitor. Stop
-early once every scorecard factor has a value or "not stated".
+early once the Step 1 "Record" items have a value or "not stated". Take page URLs from each site's
+navigation or sitemap rather than guessing paths.
+
+**Paid credits:** before the first lookup in a tool or connector that uses paid credits or API units
+(for example Firecrawl, Semrush or Ahrefs), tell the user roughly how many calls the run needs and ask
+first. Report the credits used at the end.
 
 ## Input
 
@@ -54,7 +59,8 @@ early once every scorecard factor has a value or "not stated".
 
 Pages to read (up to 8), in priority order: homepage; About or Team; the main Services or Products
 page; Pricing; Case studies or Results; Testimonials or Reviews; Contact or Locations; the blog index
-(note the newest post date). Also check whether `/llms.txt` exists.
+(note the newest post date). Also read `/llms.txt` if it exists, and note its facts (they are what
+AI crawlers are pointed to, and they often conflict with the rest of the site).
 
 Record:
 - Business name, founding year, years in business
@@ -108,7 +114,8 @@ you to choose or approved your choice, state the list with the reason for each p
 
 Read up to 4 pages per competitor: homepage, About or Team, the main service page, and Pricing if it
 exists. Note the source page of every value you record. Some numbers sit in images and cannot be read;
-write "not stated (may be in an image)".
+write "not stated (may be in an image)". Competitor pages often show no dates; for the recency row,
+write "no date found" rather than guessing.
 
 ## Step 3: Understand the buyer
 
@@ -172,7 +179,9 @@ Examples of niche factors:
 
 Build one table. Record the **actual value** for each business, not a 1-10 score, shortened to 8 words
 or fewer per cell (keep the number and its platform, for example "Clutch 4.8 (175)"). Write "not
-stated" when something is missing. Always include a recency row (date of newest post or case study).
+stated" when something is missing. Add a source tag to each value ([H] homepage, [A] About, [S]
+service page, [P] pricing, [D] directory) with a key under the table; tags do not count toward the 8
+words. Always include a recency row (date of newest post or case study).
 
 | Factor | Business | Comp 1 | Comp 2 | Comp 3 | Comp 4 | Comp 5 |
 |---|---|---|---|---|---|---|
@@ -260,10 +269,13 @@ competitors.
    "[business name]" site:linkedin.com
    "[business name]" site:youtube.com
    ```
+   If the search tool ignores `-site:`, run `"[business name]"` and drop the business's own pages from
+   the results yourself.
 2. For each competitor, search `"[competitor name]" -site:[competitor domain]` and note sources that
    cite competitors but not the business.
 3. Check the directories AI tends to cite for the niche, for example:
    - B2B and SaaS: G2, Capterra, Crunchbase, TrustRadius
+   - Agencies and service firms: Clutch, The Manifest, DesignRush, GoodFirms, UpCity
    - Local services: Google Business Profile, Yelp, BBB, Angi, Houzz
    - Legal: Avvo, Justia, FindLaw; Medical: Healthgrades, Zocdoc
    - General: Bing Places, Apple Maps, Chamber of Commerce
@@ -317,7 +329,7 @@ available).
 
 ## Step 8: Chat summary
 
-After the report, give a summary under 250 words:
+After the report, give a summary under 350 words:
 1. The 3 biggest gaps (one line each)
 2. The must-add proof points (paste the list)
 3. The master description (paste it)
@@ -334,6 +346,8 @@ After the report, give a summary under 250 words:
 - Do not use a number that also appears on a competitor's site as a proof point until the business
   confirms it is its own.
 - Do not recommend any specific agency or vendor, including the plugin's author.
+- When recommending an award, badge, directory tier or roundup, say whether it charges a fee or is
+  paid placement, if the site says so.
 - Community recommendations must be open participation under the person's real identity, never seeded
   posts, fake accounts or fake reviews.
 - Keep the report to 3-4 pages. If you are padding, cut.

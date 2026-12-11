@@ -26,10 +26,15 @@ structure, criteria and entries. The pitch works when it maps the business onto 
   Google AI Mode, or a connected AI-visibility connector. Do not scrape Perplexity, ChatGPT or Google
   result pages, and do not retry a blocked request through another tool.
 - **Fallback:** web search. Then label every source with where it came from (`AI: Perplexity`,
-  `AI: AI Mode`, `Search: [tool], query N, position P`), and say in the first line of the report
-  whether any AI citations were confirmed.
+  `AI: AI Mode`, `Search: [tool], query N, position P`; if the tool gives no ranking position, use the
+  order of the result and say so once in the report), and say in the first line of the report whether
+  any AI citations were confirmed. If the search tool adds its own generated summary, do not treat it
+  as an AI answer; use only its result URLs.
 - **Reading pages:** web fetch, a browser tool, or a crawling connector such as Firecrawl. Read the
   footer too; disclosures often sit there.
+- **Paid credits:** before the first call to a tool or connector that spends paid credits (for
+  example Firecrawl, Semrush, Ahrefs or an AI-visibility tracker), tell the user roughly how many calls
+  the run needs and ask to continue. Report the credits used at the end.
 - **Drafting emails (optional):** an email connector the user has connected. Without one, give drafts
   in the report.
 - **Tracker (optional):** a spreadsheet connector or file in the location the user chooses. Without
@@ -60,10 +65,10 @@ visible in the answer text.
 Also run these on whatever web search tool is available, and record which tool was used:
 
 ```
-"best sites to" [niche]
-best [niche] [current year]
-top 10 [niche]
-[niche] comparison OR vs OR ranked
+best [service or product] for [audience] [current year]
+top 10 [service or product]
+[service or product] comparison OR vs OR ranked
+"best sites to" [buy product]    (product niches only)
 ```
 
 If the user pastes target URLs, still sort them (Step 2) before reading them.
@@ -78,8 +83,10 @@ If the user pastes target URLs, still sort them (Step 2) before reading them.
 - **Forums and user content:** Reddit threads, Quora answers, YouTube reviews. The action is genuine,
   disclosed participation by the user under their real identity, not outreach. Never suggest seeded
   posts or fake accounts.
-- **Listing and review platforms:** Trustpilot, G2, Clutch and similar. Not outreach targets; the
-  action is an owned profile with genuine reviews.
+- **Listing and review platforms** (Trustpilot, G2, Clutch, curated directories that accept
+  applications): not outreach targets. The action is an owned profile or application. The user creates
+  any account; prepare the profile or application content against the platform's published criteria
+  and record the status `Needs profile build`.
 - **Single-brand reviews, vendor service pages and how-to guides** with no ranked list: drop by
   default, and confirm with the user.
 - **The business's own pages:** exclude, but note that they rank for the query.
@@ -92,6 +99,9 @@ approved defaults, state them and continue).
 Rank listicles before reading: third-party publishers first, then pages that appear for more than one
 phrasing or are confirmed AI citations, then recency and authority. **Deep-read the top 10 by
 default** (or the number the user sets). Tell the user which were left and offer the next batch.
+Sorting from titles and snippets is provisional: if a page you open has no ranked list of providers,
+mark it `Dropped (category)`, do not count it toward the deep-read number, and if it links to a
+provider list on the same site, read that list instead (provenance: `Linked from [URL]`).
 
 For each target, open the full article and record:
 - The stated or implied **selection criteria**, including hard exclusions (for example "agencies under
@@ -102,7 +112,8 @@ For each target, open the full article and record:
   that editorial staff were not involved, mean a paid program. Also treat as likely paid, even without
   a label: exact-match commercial anchor links in the intro, entries added after the numbered list,
   entry links that go to a quote or lead form, and "how we make money" notes about supplier fees. Mark
-  these `Likely paid (undisclosed)` and ask the publisher rather than assuming.
+  these with the status `Paid - needs approval`, write `Likely paid (undisclosed): [signal]` in Notes,
+  and ask the publisher rather than assuming.
 - If **the whole article is a competitor's sponsored post** (company byline, "our company" in an
   entry), the business cannot be added to it. The opportunity is the publisher's own sponsored
   program: find its advertiser page.
@@ -132,7 +143,8 @@ unsolicited pitches" for an inbox. If there is no designated channel, use, in or
 2. A named business contact on the About page.
 3. A general editorial or contact inbox.
 4. A contact form; record its exact URL.
-5. Phone only; record it, but prefer email or a form.
+5. Phone only; record it, but prefer email or a form. For a paid program reachable only by phone,
+   the user asks for the advertising or sponsored-content contact; do not pitch on the call.
 
 Record only contact details the site itself publishes. Never guess an email, and never look people up
 with people-search tools or personal social profiles.
@@ -184,8 +196,8 @@ Columns at minimum:
   `No response`.
 
 When one network pitch covers several domains, give every covered row the same status and note which
-row holds the draft. Keep contact details only in the user's tracker, and remove a contact if the user
-or the contact asks.
+row holds the draft. Keep contact details only in the tracker and report the user chose, and remove a
+contact if the user or the contact asks.
 
 ## Step 9: Follow-ups (only after a real send)
 

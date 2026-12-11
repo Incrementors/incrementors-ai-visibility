@@ -35,16 +35,26 @@ Use these sources, in this order of preference. Say in the report which ones you
 - For each engine that cannot be reached, or shows a sign-in wall, sign-up wall or CAPTCHA, record
   **"not checked: [reason]"** and move on.
 
+**Paid lookups.** Before the first lookup in a tool that uses credits or a daily quota (rank tools,
+AI-visibility tools, paid crawls), tell the user which tool and how many lookups the audit needs, and
+wait for a yes. Quick mode needs about 1-2 rank lookups.
+
 **Ordinary web pages** (the target page, competitors, directories, forum threads, news articles):
 web fetch, a browser tool, or a crawling connector such as Firecrawl.
 
 **Search Console data (optional):** a connected analytics connector, or an export the user pastes.
 
 **Do not**
-- use crawlers, scrapers or proxies to fetch Google, Perplexity or ChatGPT result pages;
-- retry a blocked request through a different tool or proxy;
-- sign in, sign up, create accounts, or ask the user to solve a CAPTCHA so you can continue. If a site
-  blocks you, stop using it for this audit and record "not checked: blocked";
+- use crawlers, scrapers or proxies to fetch Google, Perplexity or ChatGPT result pages. (A rank
+  tool's own stored copy of a results page, returned as a link in its output, may be read: it is the
+  tool's output, not a new request to Google.);
+- retry a blocked request through a different proxy, or use stealth or premium proxy settings;
+- sign in, sign up, create accounts, or ask the user to solve a CAPTCHA so you can continue. For
+  Google, Perplexity and ChatGPT pages, and for any sign-in wall or CAPTCHA, stop and record "not
+  checked: blocked". For an ordinary page that returns an error to one fetch method, you may try once
+  with the other listed method (web fetch or the crawling connector, standard settings); if that also
+  fails, record "not checked: blocked" and, in the competitor comparison, use the next same-type
+  result;
 - read a user's AI chat history or other conversations. Use only new searches made for this audit;
 - put client names or private details into third-party tool metadata fields.
 
@@ -55,12 +65,14 @@ Ask only for what is missing and needed:
 - **Location:** for a local business, the city it serves. For a national business a country is fine,
   but Google still localizes results to a city. Record the location the results actually reflect
   (shown by the rank tool or at the bottom of the Google page), and say that the local pack reflects
-  that location. If the city is obvious from the site, use it without asking.
+  that location. For a local business, if the city it serves is obvious from the site, use it
+  without asking.
 - **Mode:** default quick. Offer full mode at the end.
 - **Output:** default a chat report. Offer a file at the end.
 
 To set a location, use the rank tool's location setting, or Google's own location control in a
-browser. Run one control search without changing the location when possible.
+browser. In a browser, also run one search without changing the location, as a control. With a rank
+tool, do not run a control search: the tool's location setting is the record.
 
 ## Quick mode
 
@@ -69,6 +81,9 @@ browser. Run one control search without changing the location when possible.
      block and a video result as one result each. List ads separately and do not number them.
    - The target page's position. If it is not on page 1, check up to position 30 (or a rank tool's
      top 100). If that is not possible, write "not in the top N checked" and never estimate.
+   - If a rank tool gives only a domain for a result, find the exact page with a site map or site
+     search of that domain, match it by title, and mark it "matched". If no match is found, record the
+     domain and write "exact URL not recovered".
    - Which features appear: local pack, People Also Ask, AI Overview or AI reply, forums, images,
      video. Record the text and cited sources of any AI Overview or AI reply; it counts toward step 2.
 2. **AI answers.** For each engine, run two prompts and record both exactly: the keyword as typed,
@@ -78,19 +93,23 @@ browser. Run one control search without changing the location when possible.
 3. **Competitor comparison.** Pick the three highest-ranking page-1 results of the **same page type**
    as the target (for a service page, other service pages). List directories, forums and lists
    separately as off-page opportunities. Skip results that only appear because of the search
-   location, and say so. Measure the target and each competitor the same way:
+   location, and say so. A homepage counts as a different page type; say so when you skip one.
+   Measure the target and each competitor the same way:
    - main-content word count (exclude navigation, header and footer)
    - title and H1 to H3 headings
    - schema types from the JSON-LD in the page source (a text-only scrape may drop it)
    - FAQ section and FAQPage schema
    - pricing content, proof (reviews, case studies), og:image
+   - content that appears only after scripts or clicks (for example FAQ answers in a collapsed
+     accordion): compare the served HTML with a rendered view and note anything missing from the HTML
    Then list what the target is missing.
 4. **Search Console** (if available): last 90 days of clicks, impressions and average position for
    the keyword and page.
 
 **Quick-mode output, in this order:**
 1. Header: keyword, URL, effective search location, date, tools used.
-2. Where the page stands, with its position or "not in the top N checked".
+2. Where the page stands: its position or "not in the top N checked", and, if provided, Search
+   Console clicks, impressions and average position for the last 90 days.
 3. SERP table.
 4. AI answers table, including "not checked: [reason]" rows.
 5. Competitor comparison table.
@@ -99,9 +118,18 @@ browser. Run one control search without changing the location when possible.
 7. What could not be checked.
 8. An offer to run full mode.
 
+If neither a Google position nor any AI answer could be checked, say so in the first line, title the
+report "On-page benchmark (rankings and AI answers not checked)", and label the competitors as taken
+from [tool name] results, not from Google.
+
 ## Full mode
 
 Run quick mode first, then these phases. Use the same data rules throughout.
+
+Google's Forums, Images and News results need a browser session or a rank tool that supports those
+result types. If neither is available, record "Google [type] results: not checked: [reason]" and use the
+platforms' own pages (forum threads, outlet sites, the business's image files) as next best evidence,
+labelled as such.
 
 ### Phase 0: Baseline
 

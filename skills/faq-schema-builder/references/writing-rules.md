@@ -14,7 +14,7 @@ These rules make answers rank in search, get cited by AI answer engines, and rea
 - One idea per answer; do not merge unrelated points.
 
 ## Clarity for international / non-native readers (critical)
-- **Define every acronym on first use**: write the full term then the acronym in brackets, e.g. "search engine optimization (SEO)", "heating, ventilation and air conditioning (HVAC)", "annual percentage rate (APR)".
+- **Define every acronym on its first use in each answer** (answers are quoted on their own): write the full term then the acronym in brackets, e.g. "search engine optimization (SEO)", "heating, ventilation and air conditioning (HVAC)", "annual percentage rate (APR)".
 - **Define industry jargon** a global reader may not know: fees, systems, classifications, document names. One short clause is enough.
 - **Add geography context**: name what a place is and why it matters ("Sacramento, the state capital of California"; "the Greater Toronto Area (GTA), Canada's largest metro region"). Do not assume the reader knows local hubs.
 - **Bridge local systems to what the reader knows**: e.g. "a ZIP code, the US version of a postal code"; "a sales tax ID, similar to a VAT number in Europe."

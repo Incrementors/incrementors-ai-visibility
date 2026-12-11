@@ -1,6 +1,6 @@
 {
   "brand": "Example Plumbing Co.",
-  "title": "Example Plumbing Co. - Emergency Plumbing FAQ",
+  "title": "Example Plumbing Co.: Emergency Plumbing FAQ",
   "subtitle": "Plain-English answers for homeowners. Primary keyword: emergency plumber. Sub-topics: cost, response time.",
   "categories": [
     {
@@ -27,6 +27,6 @@
     ["Emergency plumbing service page", "https://example.com/emergency-plumbing/"]
   ],
   "sources": [
-    "Example: name of a third-party pricing survey (publisher, sample size, date) - the fact it supports."
+    "Example: name of a third-party pricing survey (publisher, sample size, date): the fact it supports."
   ]
 }

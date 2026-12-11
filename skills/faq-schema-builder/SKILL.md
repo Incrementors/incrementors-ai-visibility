@@ -45,10 +45,11 @@ Do not write until scope and locale are clear. Start research as soon as they ar
 Collect the questions people actually ask, from **at least two independent sources**, and note the
 date of each source (details and limits in `references/research-and-tools.md`):
 1. **People Also Ask:** from a SERP data connector or the user's own browser. Never scrape Google
-   result pages.
+   result pages. SERP connectors usually use paid credits: tell the user which tool and how many
+   lookups before running them.
 2. **AlsoAsked:** guest users see cached trees; record the cache date and treat old trees as weaker.
-3. **AI answer engines:** only if one answers without sign-in, or through a browser session the user
-   already has open. Otherwise skip this source and say so. Never present questions you generated
+3. **AI answer engines:** only through a browser session the user already has open, or a connected
+   AI-visibility connector. Never scrape AI engines. Otherwise skip this source and say so. Never present questions you generated
    yourself as AI-engine research.
 4. **Keyword data:** a connected Semrush or Ahrefs connector if available (tell the user before
    running lookups that use paid credits), otherwise related searches.
@@ -92,14 +93,17 @@ apart.
 Then, if Node.js is available, run in a working folder (not inside the plugin folder):
 
 ```
-node <plugin>/skills/faq-schema-builder/scripts/build_faq.js faq-content.json <output-folder>
+node <this skill's base directory>/scripts/build_faq.js faq-content.json <output-folder>
 ```
 
-It writes `faq-schema.json` (FAQPage JSON-LD; schema text = the visible answer minus the call to
-action, otherwise word for word), `faq-answers.md`, and `faq-answers.docx` if the `docx` package
-(version 9) is installed. It also checks answer length and dashes. Ask the user before installing
-packages (`npm install docx@9`). If Node.js or the package is not available, produce the same three
-outputs by hand from the content file, or use the session's own document tool.
+(The skill's base directory is shown when the skill loads.) It writes `faq-schema.json` (FAQPage
+JSON-LD; schema text = the visible answer minus the call to action, otherwise word for word),
+`faq-answers.md`, and `faq-answers.docx` if the `docx` package (version 9) is available. It also prints
+warnings to review for answer length, first-sentence length and dashes; abbreviations such as "U.S."
+can throw off its sentence count. Ask the user before installing packages. If they agree, run
+`npm install docx@9` in the same working folder you run the script from; the script looks for the
+package there. If Node.js or the package is not available, produce the same three outputs by hand from
+the content file, or use the session's own document tool.
 
 Give the user the files, with a one-line note: place the JSON-LD in a
 `<script type="application/ld+json">` tag on the same page as the visible FAQs.
@@ -117,7 +121,8 @@ When feedback comes back:
 - [ ] Primary keyword plus up to 2-3 sub-topics selected and stated; question count agreed
 - [ ] Questions from at least two independent sources, with dates noted
 - [ ] Rules, facts and cost figures verified, with a source list
-- [ ] Every answer 2-5 sentences, about 50-120 words, direct answer first
+- [ ] Every answer 2-5 sentences, about 50-120 words, with a first sentence of 25 words or fewer that
+      answers on its own
 - [ ] Acronyms and jargon defined; international context added; locale correct
 - [ ] Calls to action on only a few answers, removable cleanly
 - [ ] No em dashes, no filler, no fabricated business specifics

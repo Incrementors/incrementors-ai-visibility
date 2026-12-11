@@ -7,6 +7,8 @@ create accounts on the user's behalf. If a source is blocked, skip it and say wh
 ## 1. People Also Ask (PAA)
 - Best: a SERP data connector the user has connected (for example Semrush, Ahrefs or another
   provider that returns PAA questions), with the right country and language.
+- SERP connectors usually use paid credits: tell the user which tool and how many lookups before
+  running them.
 - Or: the user's own browser session, if they ask you to use it.
 - Record the PAA questions and the "People also search for" terms. Not every keyword shows a PAA box;
   record when it is absent and use related searches instead.
@@ -20,8 +22,8 @@ create accounts on the user's behalf. If a source is blocked, skip it and say wh
 - Some narrow terms return an empty tree, which means there is no PAA data for that exact phrase.
 
 ## 3. AI answer engines (ChatGPT, Perplexity, Gemini)
-- Use only an engine that answers without sign-in, or a browser session the user already has open and
-  agrees to use. Many now show a sign-in or sign-up wall to automated tools; if so, skip it.
+- Use only a browser session the user already has open and agrees to use, or a connected
+  AI-visibility connector. Never scrape AI engines. If neither is available, skip this source.
 - Prompt example: "For each of these terms, list the 4-5 most common questions real customers ask,
   buyer intent, [locale] context. Terms: ... Output only the term headings and bulleted questions."
 - Never present questions you generated yourself as AI-engine research.
