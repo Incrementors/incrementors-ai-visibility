@@ -1,0 +1,32 @@
+{
+  "brand": "Example Plumbing Co.",
+  "title": "Example Plumbing Co. - Emergency Plumbing FAQ",
+  "subtitle": "Plain-English answers for homeowners. Primary keyword: emergency plumber. Sub-topics: cost, response time.",
+  "categories": [
+    {
+      "name": "1. Cost and Pricing",
+      "items": [
+        {
+          "q": "How much does an emergency plumber cost?",
+          "a": "An emergency plumber usually costs more than a scheduled visit because of the call-out fee for nights, weekends and holidays. Most companies charge a fixed call-out fee plus an hourly rate or a flat price per job, so ask for both before work starts. Parts are normally billed on top.",
+          "cta": " Call us and we will give you the call-out fee before we leave."
+        }
+      ]
+    },
+    {
+      "name": "2. Response Time",
+      "items": [
+        {
+          "q": "How fast can an emergency plumber arrive?",
+          "a": "Response times depend on distance, traffic and how busy the company is, so ask for an estimated arrival time when you call. While you wait, turn off the main water valve to limit damage; it is usually near the water meter or where the pipe enters the house."
+        }
+      ]
+    }
+  ],
+  "links": [
+    ["Emergency plumbing service page", "https://example.com/emergency-plumbing/"]
+  ],
+  "sources": [
+    "Example: name of a third-party pricing survey (publisher, sample size, date) - the fact it supports."
+  ]
+}
