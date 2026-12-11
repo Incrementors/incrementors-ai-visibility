@@ -1,0 +1,24 @@
+{
+  "name": "incrementors-ai-visibility",
+  "displayName": "AI Search Visibility by Incrementors",
+  "version": "1.0.0",
+  "description": "Get a business recommended and cited by AI search (ChatGPT, Perplexity, Gemini, Google AI Overviews and AI Mode). Four skills: AI brand correction, keyword SERP and AI search audit, AI citation finder with draft-only outreach, and FAQ plus FAQPage schema builder.",
+  "author": {
+    "name": "Incrementors",
+    "url": "https://www.incrementors.com"
+  },
+  "homepage": "https://www.incrementors.com",
+  "license": "MIT",
+  "keywords": [
+    "ai-search",
+    "aeo",
+    "geo",
+    "seo",
+    "ai-overviews",
+    "perplexity",
+    "chatgpt",
+    "faq-schema",
+    "local-seo",
+    "digital-pr"
+  ]
+}
